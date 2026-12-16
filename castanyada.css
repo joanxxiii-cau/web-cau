@@ -1,0 +1,81 @@
+.cau-gallery { margin: 0 0 4rem; }
+.cau-gallery__viewport {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  background: #e8e7df;
+  border-radius: .25rem;
+}
+.cau-gallery__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.cau-gallery__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 74vh;
+  object-fit: contain;
+  user-select: none;
+}
+.cau-gallery__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .8rem;
+  color: #53605a;
+  font-size: .9rem;
+}
+.cau-gallery__caption p { margin: 0; }
+.cau-gallery__status { white-space: nowrap; }
+.cau-gallery__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.cau-gallery__controls[hidden] { display: none; }
+.cau-gallery__controls > button {
+  min-height: 48px;
+  padding: .75rem 1.25rem;
+  border: 1px solid #b9bdb8;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cau-gallery__controls > button:hover:not(:disabled) { background: var(--pine); border-color: var(--pine); color: white; }
+.cau-gallery__controls > button:disabled { opacity: .4; cursor: default; }
+.cau-gallery__thumbnails { display: flex; gap: .65rem; }
+.cau-gallery__thumb {
+  display: block;
+  width: 88px;
+  min-height: 52px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: .25rem;
+  background: transparent;
+  cursor: pointer;
+}
+.cau-gallery__thumb[aria-pressed="true"] { border-color: var(--red); }
+.cau-gallery__thumb img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: .1rem; }
+.cau-gallery button:focus-visible, .cau-gallery__viewport:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .cau-gallery { margin-bottom: 2.5rem; }
+  .cau-gallery__slide img { max-height: none; }
+  .cau-gallery__caption { font-size: .875rem; }
+  .cau-gallery__controls { flex-wrap: wrap; gap: .75rem; }
+  .cau-gallery__thumbnails { justify-content: center; order: -1; flex-basis: 100%; }
+  .cau-gallery__controls > button { padding: .65rem 1.1rem; }
+}
